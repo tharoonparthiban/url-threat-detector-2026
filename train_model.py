@@ -1,35 +1,19 @@
 
 import pandas as pd
-import re
-import ipaddress
 
-from urllib.parse import urlparse
+from url_features import extract_features
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import classification_report, accuracy_score
+from sklearn.metrics import (
+    classification_report,
+    accuracy_score,
+    confusion_matrix,
+    ConfusionMatrixDisplay
+)
+import matplotlib.pyplot as plt
 import joblib
-
-
-def extract_features(url):
-    parsed = urlparse(url)
-    hostname = parsed.hostname or ""
-
-    try:
-        ipaddress.ip_address(hostname)
-        has_ip = 1
-    except ValueError:
-        has_ip = 0
-
-    return " ".join([
-        url.lower(),
-        f"length_{len(url)}",
-        f"ip_{has_ip}",
-        f"dots_{url.count('.')}",
-        f"hyphens_{url.count('-')}",
-        f"digits_{sum(c.isdigit() for c in url)}"
-    ])
 
 
 # Load dataset
@@ -65,6 +49,22 @@ predictions = model.predict(X_test)
 print("Accuracy:", accuracy_score(y_test, predictions))
 print("\nClassification Report:")
 print(classification_report(y_test, predictions, zero_division=0))
+# Generate confusion matrix
+cm = confusion_matrix(y_test, predictions)
+
+display = ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=["Legitimate", "Suspicious"]
+)
+
+display.plot(cmap="Blues", values_format="d")
+plt.title("URL Threat Detector - Confusion Matrix")
+plt.tight_layout()
+
+plt.savefig("confusion_matrix.png")
+plt.show()
+
+print("Confusion matrix saved successfully!")
 
 # Save model
 joblib.dump(model, "url_model.pkl")

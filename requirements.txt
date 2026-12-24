@@ -2,5 +2,5 @@ pandas
 scikit-learn
 streamlit
 matplotlib
-joblib 
-
+joblib
+ucimlrepo
