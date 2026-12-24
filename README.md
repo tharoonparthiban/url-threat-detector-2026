@@ -70,9 +70,9 @@ License: CC BY 4.0. Retain the original dataset attribution and license informat
 
 ## 📈 Model Evaluation
 
-The model was evaluated using a hostname-separated 75/25 train-test split with GroupShuffleSplit.
+The model was evaluated using a **75/25 hostname-separated train-test split** with `GroupShuffleSplit`.
 
-This prevents URLs from the same hostname appearing in both training and testing sets.
+This approach ensures that hostnames in the training set do not appear in the testing set, reducing hostname-level data leakage.
 
 | Metric | Result |
 |---|---:|
@@ -80,12 +80,12 @@ This prevents URLs from the same hostname appearing in both training and testing
 | ROC-AUC | 0.9975 |
 | Average Precision | 0.9980 |
 
-### Confusion Matrix
+### Classification Report
 
-| Actual / Predicted | Legitimate | Suspicious |
-|---|---:|---:|
-| Legitimate | 33,801 | 8 |
-| Suspicious | 425 | 24,724 |
+| Class | Precision | Recall | F1-score |
+|---|---:|---:|---:|
+| Legitimate | 0.99 | 1.00 | 0.99 |
+| Suspicious | 1.00 | 0.98 | 0.99 |
 
 ### Evaluation Visualizations
 
@@ -101,8 +101,11 @@ This prevents URLs from the same hostname appearing in both training and testing
 
 ![Precision-Recall Curve](precision_recall_curve.png)
 
-**Validation note:** These results are from a hostname-separated holdout evaluation. They indicate strong performance on this dataset, but do not guarantee equivalent real-world phishing detection performance.
+**Data leakage checks:**
+- Conflicting duplicate-label rows removed: 2
+- Shared hostnames between training and testing: 0
 
+*Note: These results represent performance on a held-out dataset. They do not guarantee equivalent accuracy against previously unseen real-world phishing attacks.*
 ## 🖥️ Application Preview
 
 The Streamlit dashboard displays:
