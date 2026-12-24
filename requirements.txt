@@ -1,0 +1,6 @@
+# Current URL detection engine uses Python standard library.
+# Additional dependencies for upcoming ML and dashboard stages:
+pandas
+scikit-learn
+streamlit
+matplotlib
