@@ -1,364 +1,112 @@
-# \# 🛡️ URL Threat Detector
+# 🛡️ URL Threat Detector
 
-# 
+An experimental machine-learning-based cybersecurity application that identifies potentially suspicious URLs using machine learning and rule-based analysis.
 
-# An experimental machine-learning-based cybersecurity application that identifies potentially suspicious URLs using machine learning and rule-based analysis.
+## 🚀 Project Overview
 
-# 
+URL Threat Detector analyzes website URLs and provides two independent assessments:
 
-# \## 🚀 Project Overview
+- **Machine Learning Detection:** Uses TF-IDF feature extraction and Logistic Regression.
+- **Rule-Based Detection:** Checks URL characteristics such as HTTP usage, suspicious keywords, URL length and IP-based hostnames.
 
-# 
+The Streamlit dashboard displays ML predictions, suspicious-class probability, rule-based risk scores and security findings.
 
-# URL Threat Detector analyzes website URLs and provides two independent assessments:
+## ✨ Features
 
-# 
+- Machine learning URL classification.
+- Rule-based threat analysis.
+- Suspicious URL probability display.
+- Risk score out of 100.
+- Security findings and warning indicators.
+- Interactive Streamlit interface.
+- Confusion matrix visualization.
+- ROC curve and ROC-AUC evaluation.
+- Precision-Recall curve and Average Precision.
+- Duplicate URL and hostname leakage audits.
+- Hostname-separated model evaluation.
 
-# \- \*\*Machine Learning Detection:\*\* Uses TF-IDF feature extraction and Logistic Regression to classify URLs.
+## 🧠 Machine Learning Architecture
 
-# \- \*\*Rule-Based Detection:\*\* Checks URL characteristics such as HTTP usage, suspicious keywords, URL length and IP-based hostnames.
+| Component | Technology |
+|---|---|
+| Language | Python |
+| Data processing | Pandas |
+| Feature extraction | TF-IDF Vectorizer |
+| ML algorithm | Logistic Regression |
+| Model evaluation | Scikit-learn |
+| Model storage | Joblib |
+| Dashboard | Streamlit |
+| Visualization | Matplotlib |
 
-# 
+### URL Features
 
-# The application provides a Streamlit dashboard with prediction results, suspicious-class probability, risk scores and security findings.
+The model uses URL text along with engineered features:
 
-# 
+- URL length
+- IP address indicator
+- Number of dots
+- Number of hyphens
+- Number of digits
 
-# \## ✨ Features
+## 📊 Dataset
 
-# 
+**Dataset:** PhiUSIIL Phishing URL Dataset  
+**Source:** UCI Machine Learning Repository  
+**Dataset ID:** 967
 
-# \- Machine learning URL classification.
+- Total URLs downloaded: 235,370
+- Legitimate URLs: 134,850
+- Suspicious URLs: 100,520
 
-# \- Rule-based threat analysis.
+Labels are represented as:
 
-# \- Suspicious URL probability display.
+- `0` – Legitimate
+- `1` – Suspicious / Phishing
 
-# \- Risk score out of 100.
+Dataset: https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset
 
-# \- Security findings and warning indicators.
+License: CC BY 4.0. Retain the original dataset attribution and license information when redistributing it.
 
-# \- Interactive Streamlit interface.
 
-# \- Model evaluation with classification report and confusion matrix.
+## 📈 Model Evaluation
 
-# 
+The model was evaluated using a hostname-separated 75/25 train-test split with GroupShuffleSplit.
 
-# \## 🧠 Machine Learning Architecture
+This prevents URLs from the same hostname appearing in both training and testing sets.
 
-# 
+| Metric | Result |
+|---|---:|
+| Accuracy | 99.27% |
+| ROC-AUC | 0.9975 |
+| Average Precision | 0.9980 |
 
-# | Component | Technology |
+### Confusion Matrix
 
-# |---|---|
+| Actual / Predicted | Legitimate | Suspicious |
+|---|---:|---:|
+| Legitimate | 33,801 | 8 |
+| Suspicious | 425 | 24,724 |
 
-# | Language | Python |
+### Evaluation Visualizations
 
-# | Data processing | Pandas |
+**Confusion Matrix**
 
-# | Feature extraction | TF-IDF Vectorizer |
+![Confusion Matrix](grouped_confusion_matrix.png)
 
-# | ML algorithm | Logistic Regression |
+**ROC Curve**
 
-# | Model evaluation | Scikit-learn |
+![ROC Curve](roc_curve.png)
 
-# | Model storage | Joblib |
+**Precision-Recall Curve**
 
-# | Dashboard | Streamlit |
+![Precision-Recall Curve](precision_recall_curve.png)
 
-# | Visualization | Matplotlib |
+**Validation note:** These results are from a hostname-separated holdout evaluation. They indicate strong performance on this dataset, but do not guarantee equivalent real-world phishing detection performance.
 
-# 
+## 🖥️ Application Preview
 
-# \### URL Features
+The Streamlit dashboard displays:
 
-# 
-
-# The model uses URL text and additional engineered features:
-
-# 
-
-# \- URL length
-
-# \- IP address indicator
-
-# \- Number of dots
-
-# \- Number of hyphens
-
-# \- Number of digits
-
-# 
-
-# \## 📊 Dataset
-
-# 
-
-# \*\*Dataset:\*\* PhiUSIIL Phishing URL Dataset  
-
-# \*\*Source:\*\* UCI Machine Learning Repository  
-
-# \*\*Dataset ID:\*\* 967
-
-# 
-
-# \- Total unique URLs after cleaning: 235,370
-
-# \- Legitimate URLs: 134,850
-
-# \- Phishing URLs: 100,520
-
-# 
-
-# Original labels were converted to:
-
-# \- `0` – Legitimate
-
-# \- `1` – Suspicious / Phishing
-
-# 
-
-# Dataset source: https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset
-
-# 
-
-# License: CC BY 4.0. Please retain the dataset's original attribution and license information when redistributing it.
-
-# 
-
-# \## 📈 Model Evaluation
-
-# 
-
-# The model was evaluated using a stratified 75/25 train-test split.
-
-# 
-
-# | Metric | Result |
-
-# |---|---:|
-
-# | Accuracy | 99.31% |
-
-# | Suspicious Precision | 99.99% |
-
-# | Suspicious Recall | 98.39% |
-
-# | Suspicious F1-score | 99.18% |
-
-# 
-
-# \### Confusion Matrix
-
-# 
-
-# | Actual / Predicted | Legitimate | Suspicious |
-
-# |---|---:|---:|
-
-# | Legitimate | 33,710 | 3 |
-
-# | Suspicious | 405 | 24,725 |
-
-# 
-
-# !\[Confusion Matrix](confusion\_matrix.png)
-
-# 
-
-# \*Note: These results are from a random held-out split of the dataset. Independent testing and duplicate-leakage checks are still required before claiming real-world performance.\*
-
-# 
-
-# \## 🖥️ Application Preview
-
-# 
-
-# The Streamlit dashboard displays:
-
-# \- ML prediction
-
-# \- Suspicious probability
-
-# \- Rule-based risk score
-
-# \- Detection category
-
-# \- Security findings
-
-# 
-
-# \## ⚙️ Installation and Setup
-
-# 
-
-# \### 1. Clone the repository
-
-# 
-
-# ```bash
-
-# git clone https://github.com/tharoonparthiban/url-threat-detector-2026.git
-
-# cd url-threat-detector-2026
-
-# ```
-
-# 
-
-# \### 2. Create a virtual environment
-
-# 
-
-# ```bash
-
-# python -m venv venv
-
-# ```
-
-# 
-
-# \### 3. Activate the environment
-
-# 
-
-# Windows:
-
-# 
-
-# ```bash
-
-# venv\\Scripts\\activate
-
-# ```
-
-# 
-
-# \### 4. Install dependencies
-
-# 
-
-# ```bash
-
-# pip install -r requirements.txt
-
-# pip install ucimlrepo
-
-# ```
-
-# 
-
-# \### 5. Download the dataset
-
-# 
-
-# ```bash
-
-# python download\_dataset.py
-
-# ```
-
-# 
-
-# \### 6. Train the model
-
-# 
-
-# ```bash
-
-# python train\_model.py
-
-# ```
-
-# 
-
-# \### 7. Run the application
-
-# 
-
-# ```bash
-
-# streamlit run app.py
-
-# ```
-
-# 
-
-# Open `http://localhost:8501` in your browser.
-
-# 
-
-# \## 📁 Project Structure
-
-# 
-
-# ```text
-
-# url-threat-detector-2026/
-
-# │
-
-# ├── app.py
-
-# ├── main.py
-
-# ├── train\_model.py
-
-# ├── url\_features.py
-
-# ├── download\_dataset.py
-
-# ├── url\_model.pkl
-
-# ├── confusion\_matrix.png
-
-# ├── requirements.txt
-
-# ├── README.md
-
-# │
-
-# └── data/
-
-# &#x20;   ├── urls.csv
-
-# &#x20;   └── urls\_small\_backup.csv
-
-# ```
-
-# 
-
-# \## ⚠️ Limitations
-
-# 
-
-# \- The model is experimental and depends on its training dataset.
-
-# \- High test accuracy does not guarantee real-world detection accuracy.
-
-# \- New phishing techniques may not be recognized.
-
-# \- A low-risk prediction does not guarantee that a website is safe.
-
-# \- Independent validation is still required.
-
-# 
-
-# \## 👨‍💻 Author
-
-# 
-
-# \*\*Tharoon P\*\*
-
-# 
-
-# GitHub: https://github.com/tharoonparthiban
-
-# 
-
-# \---
-
-# 
-
-# \*Developed as a machine learning and cybersecurity portfolio project.\*
-
+- ML prediction
+- Suspicious probability
+- Rule
